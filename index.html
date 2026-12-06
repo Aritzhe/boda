@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra boda en Aretxondo</title>
+<meta name="description" content="Nos casamos el sábado 16 de octubre de 2027 en Aretxondo, Galdakao.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: una invitación de papelería fina escrita a tinta azul. Papel con grano, tinta azul noche,
+   un único acento ocre de hoja de viña en octubre. El caserío de Aretxondo se dibuja solo, a plumilla.
+   Composición editorial asimétrica: Bodoni (moda, revista) con Jost (geométrica) para los rótulos. */
+:root {
+  --papel: #f3f1ec;
+  --papel-claro: #faf9f6;
+  --tinta: #1f2b4a;       /* azul tinta de pluma */
+  --tinta-suave: #5c6580; /* texto secundario */
+  --ocre: #b8721e;        /* hoja de viña en octubre */
+  --ocre-claro: #e2b265;  /* ocre sobre fondo oscuro */
+  --raya: color-mix(in srgb, var(--tinta) 18%, transparent);
+  --font-display: "Bodoni Moda", "Bodoni 72", "Didot", Georgia, serif;
+  --font-body: "Jost", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background-color: var(--papel);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .17 0 0 0 0 .29 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--tinta);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 20;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.05; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ocre); outline-offset: 3px; border-radius: 2px; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.rotulo {
+  font-family: var(--font-body); font-size: .74rem; font-weight: 500;
+  letter-spacing: .26em; text-transform: uppercase; color: var(--tinta-suave);
+}
+
+/* ---------- Barra ---------- */
+.barra {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--papel) 88%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--raya);
+}
+.barra .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.monograma { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; text-decoration: none; white-space: nowrap; }
+.monograma i { color: var(--ocre); padding-inline: .15em; }
+.barra nav { display: flex; gap: 28px; align-items: center; }
+.barra nav a { text-decoration: none; font-size: .74rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
+.barra nav a:hover { color: var(--ocre); }
+.barra nav .confirmar-mini { border: 1px solid var(--tinta); padding: 9px 16px; border-radius: 999px; }
+.barra nav .confirmar-mini:hover { background: var(--tinta); color: var(--papel); }
+
+/* ---------- Portada ---------- */
+.portada { padding: clamp(40px, 7vw, 96px) 0 clamp(40px, 6vw, 72px); }
+.portada .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
+.portada .wrap > * { min-width: 0; }
+.portada-texto { display: grid; gap: 28px; justify-items: start; }
+.nombres { font-weight: 500; display: grid; font-size: clamp(3.6rem, 8.6vw, 7.4rem); line-height: .95; letter-spacing: -.02em; }
+.nombres .amp { font-style: italic; color: var(--ocre); font-size: .7em; padding-left: .9em; line-height: 1.05; }
+.nombres span:last-child { padding-left: .35em; }
+.dintel { display: grid; gap: 4px; padding: 14px 0 12px; position: relative; }
+.dintel::before, .dintel::after { content: ""; position: absolute; left: 0; right: 0; border-top: 3px double var(--tinta); }
+.dintel::before { top: 0; } .dintel::after { bottom: 0; }
+.dintel .fecha { font-family: var(--font-display); font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: .24em; line-height: 1.1; }
+.dintel .dia { font-size: .8rem; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; color: var(--tinta-suave); }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: 500 .8rem/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase;
+  padding: 16px 24px; border-radius: 999px; cursor: pointer; text-decoration: none;
+  border: 1px solid var(--tinta); background: transparent; color: var(--tinta);
+  transition: background .2s, color .2s, transform .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-lleno { background: var(--tinta); color: var(--papel); }
+.btn-lleno:hover { background: #2c3b62; }
+.btn:not(.btn-lleno):hover { background: color-mix(in srgb, var(--tinta) 7%, transparent); }
+
+/* Dibujo del caserío */
+.dibujo { width: 100%; height: auto; display: block; overflow: hidden; }
+.dibujo .t {
+  fill: none; stroke: var(--tinta); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+  animation: trazo 2.2s cubic-bezier(.55,.1,.3,1) var(--d, 0s) both;
+}
+.dibujo .fino { stroke-width: .9; stroke: color-mix(in srgb, var(--tinta) 70%, transparent); }
+.dibujo .relleno { fill: var(--papel); }
+.dibujo .madera { fill: color-mix(in srgb, var(--tinta) 28%, var(--papel)); }
+.dibujo .oscuro { fill: var(--tinta); }
+.dibujo .t.madera, .dibujo .t.oscuro { animation: trazo 2.2s cubic-bezier(.55,.1,.3,1) var(--d, 0s) both, aparece 1.2s ease var(--d, 0s) both; }
+.dibujo .flor { animation: aparece 1.2s ease var(--d, 2s) both; }
+.dibujo .flor circle { fill: var(--ocre); opacity: .9; }
+.dibujo .sol { fill: var(--ocre); opacity: .16; }
+.dibujo .hoja { fill: var(--ocre); animation: aparece 1s ease var(--d, 2s) both; }
+.dibujo .cae { fill: var(--ocre); animation: aparece 1s ease var(--d, 2s) both, vaiven 6s ease-in-out calc(var(--d, 2s) + 1s) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes trazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vaiven { 0%, 100% { rotate: -9deg; translate: 0 0; } 50% { rotate: 9deg; translate: 4px 3px; } }
+
+/* Cuenta atrás */
+.faltan { border-block: 1px solid var(--raya); padding: 18px 0; }
+.faltan .wrap { display: flex; align-items: baseline; justify-content: center; gap: 14px; flex-wrap: wrap; text-align: center; }
+.faltan b { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; color: var(--ocre); font-variant-numeric: lining-nums tabular-nums; }
+.faltan span { font-size: .8rem; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; }
+
+/* ---------- Secciones ---------- */
+section { padding: clamp(72px, 10vw, 128px) 0; }
+.cabecera { display: grid; gap: 14px; margin-bottom: clamp(36px, 5vw, 64px); }
+.cabecera h2 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -.015em; }
+.cabecera h2 em { color: var(--ocre); }
+.cabecera p { color: var(--tinta-suave); max-width: 52ch; }
+
+/* Carta */
+.carta .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 5vw, 72px); }
+.carta .wrap > * { min-width: 0; }
+.carta-cuerpo { display: grid; gap: 22px; max-width: 34em; }
+.carta-cuerpo p { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.65rem); line-height: 1.45; }
+.carta-cuerpo p:first-child::first-letter {
+  float: left; font-size: 3.6em; line-height: .82; padding: .06em .08em 0 0; color: var(--ocre);
+}
+.carta-cuerpo .firma { font-style: italic; font-size: 1.5rem; }
+
+/* Programa */
+.programa { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; }
+.programa::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 22px;
+  border-top: 1px solid var(--raya);
+}
+.programa li { display: grid; gap: 10px; align-content: start; position: relative; min-width: 0; }
+.programa .icono {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--papel); border: 1px solid var(--tinta); position: relative;
+}
+.programa .icono svg { width: 22px; height: 22px; fill: none; stroke: var(--tinta); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.programa time { font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1; margin-top: 10px; font-variant-numeric: lining-nums; }
+.programa h3 { font-family: var(--font-body); font-size: .8rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
+.programa p { color: var(--tinta-suave); font-size: 1rem; }
+.nota { margin-top: 40px; font-size: .95rem; color: var(--tinta-suave); font-style: italic; }
+
+/* Lugar */
+.lugar { background: var(--tinta); color: var(--papel); }
+.lugar .rotulo { color: var(--ocre-claro); }
+.lugar-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(36px, 6vw, 96px); align-items: start; }
+.lugar-grid > * { min-width: 0; }
+.lugar h2 { font-size: clamp(3.4rem, 10vw, 7.5rem); letter-spacing: -.025em; margin: 14px 0 18px; }
+.lugar .desc { color: color-mix(in srgb, var(--papel) 78%, transparent); max-width: 46ch; }
+.ruta { margin: 40px 0 36px; width: 100%; max-width: 460px; height: auto; display: block; }
+.ruta text { font-family: var(--font-body); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; fill: var(--papel); }
+.ruta .km { font-family: var(--font-display); font-style: italic; font-size: 26px; letter-spacing: 0; text-transform: none; fill: var(--ocre-claro); }
+.lugar .btn { border-color: var(--papel); color: var(--papel); }
+.lugar .btn:hover { background: color-mix(in srgb, var(--papel) 10%, transparent); }
+.datos { list-style: none; margin: 0; padding: 0; display: grid; }
+.datos li { display: grid; gap: 4px; padding: 20px 0; border-top: 1px solid color-mix(in srgb, var(--papel) 18%, transparent); }
+.datos li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--papel) 18%, transparent); }
+.datos strong { font-size: .74rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--ocre-claro); }
+.datos span { color: color-mix(in srgb, var(--papel) 85%, transparent); font-size: 1.02rem; }
+
+/* Confirmación: tarjeta de respuesta */
+.rsvp-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(36px, 6vw, 96px); align-items: start; }
+.rsvp-grid > * { min-width: 0; }
+.plazo { font-family: var(--font-display); font-style: italic; font-size: 1.7rem; color: var(--tinta); }
+.tarjeta {
+  background: var(--papel-claro);
+  padding: clamp(28px, 5vw, 52px);
+  box-shadow: 0 0 0 1px var(--raya), inset 0 0 0 8px var(--papel-claro), inset 0 0 0 9px var(--raya), 0 24px 48px -28px rgba(31, 43, 74, .35);
+}
+.tarjeta-cab { text-align: center; display: grid; gap: 6px; margin-bottom: 32px; }
+.tarjeta-cab .monograma { font-size: 1.6rem; }
+form { display: grid; gap: 26px; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.fila > * { min-width: 0; }
+.campo { display: grid; gap: 4px; }
+label.l, legend { font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--tinta-suave); padding: 0; }
+input[type="text"], input[type="number"], textarea {
+  width: 100%; font: 400 1.1rem/1.4 var(--font-body); color: var(--tinta);
+  background: transparent; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--tinta) 40%, transparent);
+  border-radius: 0; padding: 8px 2px;
+}
+input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--tinta-suave) 70%, transparent); }
+textarea { min-height: 84px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-bottom: 2px solid var(--ocre); padding-bottom: 7px; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
+.opciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.opcion { position: relative; }
+.opcion input { position: absolute; opacity: 0; pointer-events: none; }
+.opcion span {
+  display: inline-block; padding: 11px 20px; border-radius: 999px; cursor: pointer; font-size: 1rem;
+  border: 1px solid color-mix(in srgb, var(--tinta) 35%, transparent);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.opcion span:hover { border-color: var(--tinta); }
+.opcion input:checked + span { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.opcion input:focus-visible + span { outline: 2px solid var(--ocre); outline-offset: 2px; }
+.bloque-si { display: grid; gap: 26px; }
+.pronto { font-family: var(--font-display); font-style: italic; font-size: 1.5rem; text-align: center; padding: 24px 0; }
+.miel { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.error { color: #9b2f22; font-size: .95rem; min-height: 1.3em; }
+.resultado { display: grid; gap: 16px; }
+.resultado h3 { font-size: 2.2rem; font-style: italic; }
+.resultado pre {
+  margin: 0; white-space: pre-wrap; font: 1rem/1.55 var(--font-body);
+  background: var(--papel); padding: 16px 18px; border-left: 2px solid var(--ocre);
+}
+.resultado .ayuda { font-size: .92rem; color: var(--tinta-suave); }
+
+footer { background: var(--tinta); color: var(--papel); padding: clamp(64px, 9vw, 110px) 0 48px; }
+footer .wrap { display: grid; gap: 18px; justify-items: center; text-align: center; }
+footer h2 { font-size: clamp(2.8rem, 8vw, 5.6rem); font-style: italic; }
+footer h2 span { color: var(--ocre-claro); }
+footer p { color: color-mix(in srgb, var(--papel) 72%, transparent); }
+footer .rotulo { color: color-mix(in srgb, var(--papel) 60%, transparent); margin-top: 24px; }
+
+@media (max-width: 860px) {
+  .portada .wrap, .lugar-grid, .rsvp-grid, .carta .wrap { grid-template-columns: 1fr; }
+  .portada-ilustracion { order: -1; max-width: 460px; justify-self: center; width: 100%; }
+  .programa { grid-template-columns: 1fr 1fr; row-gap: 48px; }
+  .programa::before { display: none; }
+  .barra nav a:not(.confirmar-mini) { display: none; }
+}
+@media (max-width: 480px) {
+  .programa { grid-template-columns: 1fr; }
+  .fila { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dibujo .t, .dibujo .t.madera, .dibujo .t.oscuro, .dibujo .hoja, .dibujo .cae, .dibujo .flor { animation: none; }
+  .dibujo .cae { fill: var(--ocre); }
+  .btn:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="barra">
+  <div class="wrap">
+    <a class="monograma" href="#inicio"><span data-ini="1">A</span><i>&amp;</i><span data-ini="2">N</span></a>
+    <nav aria-label="Secciones">
+      <a href="#programa">El día</a>
+      <a href="#lugar">El lugar</a>
+      <a class="confirmar-mini" href="#confirmar">Confirmar</a>
+    </nav>
+  </div>
+</div>
+
+<header class="portada" id="inicio">
+  <div class="wrap">
+    <div class="portada-texto">
+      <p class="rotulo">Ezkonduko gara · Nos casamos</p>
+      <h1 class="nombres"><span data-cfg="nombre1">Aritz</span><span class="amp">&amp;</span><span data-cfg="nombre2">Nerea</span></h1>
+      <div class="dintel" aria-label="Sábado, 16 de octubre de 2027, en Aretxondo, Galdakao">
+        <span class="fecha">16·X·2027</span>
+        <span class="dia">Sábado · Aretxondo · Galdakao</span>
+      </div>
+      <div class="acciones">
+        <a class="btn btn-lleno" href="#confirmar">Confirmar asistencia</a>
+        <a class="btn" id="btn-calendario" href="#" target="_blank" rel="noopener">Guardar la fecha</a>
+      </div>
+    </div>
+
+    <div class="portada-ilustracion">
+      <svg class="dibujo" viewBox="0 0 520 430" role="img" aria-label="Dibujo a plumilla del caserío de Aretxondo, con su gran alero, el balcón de madera con flores y las escaleras laterales">
+        <defs>
+          <path id="hoja" d="M0 11C-3 7-10 8-11 1-8 2-7-2-9-6-5-5-3-8-2-11 0-8 1-8 2-11 3-8 5-5 9-6 7-2 8 2 11 1 10 8 3 7 0 11Z"/>
+        </defs>
+        <path class="sol" d="M288 58a30 30 0 1 0 60 0a30 30 0 1 0-60 0"/>
+        <path class="t fino" pathLength="1" style="--d:0.1s" d="M-10 196C-4 154 20 140 52 146C58 100 124 84 152 122C196 112 218 160 196 198"/>
+        <path class="t fino" pathLength="1" style="--d:0.1s" d="M 530 196 C 524 154 500 140 468 146 C 462 100 396 84 368 122 C 324 112 302 160 324 198"/>
+        <path class="t relleno" pathLength="1" style="--d:0.4s" d="M100 205L260 125L420 205V350H100Z"/>
+        <path class="t madera" pathLength="1" style="--d:0.8s" d="M100 205H222V248H100Z"/>
+        <path class="t madera" pathLength="1" style="--d:0.8s" d="M 420 205 H 298 V 248 H 420 Z"/>
+        <path class="t relleno" pathLength="1" style="--d:0.5s" d="M44 204L260 110L476 204L420 205L260 125L100 205Z"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M119.2 195.4L69.92 192.72"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M 400.8 195.4 L 450.08 192.72"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M148 181L108.8 175.8"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M 372 181 L 411.2 175.8"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M176.8 166.6L147.68 158.88"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M 343.2 166.6 L 372.32 158.88"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M205.6 152.2L186.56 141.96"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M 314.4 152.2 L 333.44 141.96"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M234.4 137.8L225.44 125.04"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M 285.6 137.8 L 294.56 125.04"/>
+        <path class="t fino" pathLength="1" style="--d:0.6s" d="M260 125V110"/>
+        <path class="t oscuro" pathLength="1" style="--d:0.3s" d="M40 196L260 96L480 196L476 204L260 110L44 204Z"/>
+        <path class="t" pathLength="1" style="--d:0.35s" d="M260 96V87M255 91H265"/>
+        <path class="t" pathLength="1" style="--d:0.7s" d="M106 242L56 205"/>
+        <path class="t" pathLength="1" style="--d:0.7s" d="M 414 242 L 464 205"/>
+        <path class="t" pathLength="1" style="--d:0.7s" d="M260 125V205"/>
+        <path class="t" pathLength="1" style="--d:0.75s" d="M100 205H420"/>
+        <path class="t fino" pathLength="1" style="--d:0.8s" d="M178 205L218 163"/>
+        <path class="t fino" pathLength="1" style="--d:0.8s" d="M 342 205 L 302 163"/>
+        <path class="t fino" pathLength="1" style="--d:0.8s" d="M254 152L260 144L266 152Z"/>
+        <path class="t" pathLength="1" style="--d:0.9s" d="M232 164H246V200H232ZM274 164H288V200H274Z"/>
+        <path class="t" pathLength="1" style="--d:0.95s" d="M220 184H300M220 200H300"/>
+        <path class="t fino" pathLength="1" style="--d:1.0s" d="M226 184V200M234 184V200M242 184V200M250 184V200M258 184V200M266 184V200M274 184V200M282 184V200M290 184V200M298 184V200"/>
+        <path class="t" pathLength="1" style="--d:1.0s" d="M114 214H122V244H114ZM124 214H152V244H124ZM154 214H162V244H154Z"/>
+        <path class="t" pathLength="1" style="--d:1.0s" d="M 406 214 H 398 V 244 H 406 Z M 396 214 H 368 V 244 H 396 Z M 366 214 H 358 V 244 H 366 Z"/>
+        <path class="t fino" pathLength="1" style="--d:1.05s" d="M138 214V244M124 229H152"/>
+        <path class="t fino" pathLength="1" style="--d:1.05s" d="M 382 214 V 244 M 396 229 H 368"/>
+        <path class="t" pathLength="1" style="--d:1.1s" d="M118 252H402M118 270H402"/>
+        <path class="t fino" pathLength="1" style="--d:1.2s" d="M126 252V270M134 252V270M142 252V270M150 252V270M158 252V270M166 252V270M174 252V270M182 252V270M190 252V270M198 252V270M206 252V270M214 252V270M222 252V270M230 252V270M238 252V270M246 252V270M254 252V270M262 252V270M270 252V270M278 252V270M286 252V270M294 252V270M302 252V270M310 252V270M318 252V270M326 252V270M334 252V270M342 252V270M350 252V270M358 252V270M366 252V270M374 252V270M382 252V270M390 252V270M398 252V270"/>
+        <path class="t madera" pathLength="1" style="--d:1.15s" d="M112 270H408V284H112Z"/>
+        <path class="t fino" pathLength="1" style="--d:1.25s" d="M100 293H420M100 299H420"/>
+        <path class="t" pathLength="1" style="--d:1.3s" d="M64 326L116 262"/>
+        <path class="t" pathLength="1" style="--d:1.3s" d="M 456 326 L 404 262"/>
+        <path class="t" pathLength="1" style="--d:1.35s" d="M72 350L116 296"/>
+        <path class="t" pathLength="1" style="--d:1.35s" d="M 448 350 L 404 296"/>
+        <path class="t" pathLength="1" style="--d:1.35s" d="M116 262V296"/>
+        <path class="t" pathLength="1" style="--d:1.35s" d="M 404 262 V 296"/>
+        <path class="t fino" pathLength="1" style="--d:1.4s" d="M72.67 315.33L79.33 341M81.33 304.67L86.67 332M90 294L94 323M98.67 283.33L101.33 314M107.33 272.67L108.67 305"/>
+        <path class="t fino" pathLength="1" style="--d:1.4s" d="M 447.33 315.33 L 440.67 341 M 438.67 304.67 L 433.33 332 M 430 294 L 426 323 M 421.33 283.33 L 418.67 314 M 412.67 272.67 L 411.33 305"/>
+        <path class="t" pathLength="1" style="--d:1.45s" d="M24 350V322H62V350"/>
+        <path class="t" pathLength="1" style="--d:1.45s" d="M 496 350 V 322 H 458 V 350"/>
+        <path class="t fino" pathLength="1" style="--d:1.5s" d="M24 336H62M38 322V336M50 336V350"/>
+        <path class="t fino" pathLength="1" style="--d:1.5s" d="M 496 336 H 458 M 482 322 V 336 M 470 336 V 350"/>
+        <path class="t" pathLength="1" style="--d:1.45s" d="M230 350V306H290V350"/>
+        <path class="t fino" pathLength="1" style="--d:1.5s" d="M238 350V314H282V350M260 314V350"/>
+        <path class="t" pathLength="1" style="--d:1.5s" d="M186 318H212V338H186Z"/>
+        <path class="t" pathLength="1" style="--d:1.5s" d="M 334 318 H 308 V 338 H 334 Z"/>
+        <path class="t fino" pathLength="1" style="--d:1.55s" d="M199 318V338M186 328H212"/>
+        <path class="t fino" pathLength="1" style="--d:1.55s" d="M 321 318 V 338 M 334 328 H 308"/>
+        <path class="t fino" pathLength="1" style="--d:1.55s" d="M100 300H112M100 316H109M100 332H112M100 346H109"/>
+        <path class="t fino" pathLength="1" style="--d:1.55s" d="M 420 300 H 408 M 420 316 H 411 M 420 332 H 408 M 420 346 H 411"/>
+        <path class="t" pathLength="1" style="--d:1.0s" d="M0 350H520"/>
+        <path class="t fino" pathLength="1" style="--d:1.6s" d="M232 352L196 430M288 352L324 430"/>
+        <path class="t fino" pathLength="1" style="--d:1.7s" d="M224 372H296M213 396H307M203 418H317"/>
+        <path class="t fino" pathLength="1" style="--d:1.75s" d="M70 356L-90 430M96 356L-8 430M122 356L56 430"/>
+        <path class="t fino" pathLength="1" style="--d:1.75s" d="M 450 356 L 610 430 M 424 356 L 528 430 M 398 356 L 464 430"/>
+        <g class="flor" style="--d:2s"><circle cx="119.86" cy="277.02" r="3.51"/><circle cx="128.4" cy="276.79" r="3.1"/><circle cx="136.05" cy="276.8" r="3.16"/><circle cx="146.38" cy="274.92" r="2.76"/><circle cx="152.77" cy="278.14" r="3.23"/><circle cx="161.13" cy="278.92" r="3.56"/><circle cx="171.46" cy="277.27" r="2.59"/><circle cx="178.05" cy="276.88" r="2.47"/><circle cx="187.07" cy="275.59" r="2.44"/><circle cx="196.39" cy="276.48" r="3.41"/><circle cx="205.06" cy="277.38" r="3"/><circle cx="213.99" cy="276.56" r="2.73"/><circle cx="223.49" cy="278.98" r="3.41"/><circle cx="231.12" cy="275.92" r="2.68"/><circle cx="238.37" cy="274.82" r="3.32"/><circle cx="247.2" cy="278.31" r="2.86"/><circle cx="257.37" cy="278.31" r="2.4"/><circle cx="263.63" cy="278.6" r="2.96"/><circle cx="274.44" cy="276.29" r="2.49"/><circle cx="281.89" cy="278" r="2.72"/><circle cx="288.76" cy="276" r="3.56"/><circle cx="299.27" cy="275.03" r="2.7"/><circle cx="305.8" cy="274.77" r="3.36"/><circle cx="314.53" cy="277.02" r="2.94"/><circle cx="323.07" cy="277.79" r="2.56"/><circle cx="332.93" cy="275.02" r="2.9"/><circle cx="340.14" cy="275.71" r="3.57"/><circle cx="350.41" cy="275.87" r="3.46"/><circle cx="357.13" cy="276.27" r="3.43"/><circle cx="366.93" cy="274.95" r="3.59"/><circle cx="374.14" cy="275.66" r="3.33"/><circle cx="382.99" cy="275.83" r="2.49"/><circle cx="390.77" cy="277.12" r="2.69"/><circle cx="400.8" cy="276.17" r="2.94"/><circle cx="58.65" cy="316.32" r="3.09"/><circle cx="461.35" cy="316.32" r="3.09"/><circle cx="55.6" cy="313.01" r="2.58"/><circle cx="464.4" cy="313.01" r="2.58"/><circle cx="56.98" cy="320" r="2.7"/><circle cx="463.02" cy="320" r="2.7"/><circle cx="33.26" cy="319.13" r="3.53"/><circle cx="486.74" cy="319.13" r="3.53"/><circle cx="33.49" cy="321.45" r="3.46"/><circle cx="486.51" cy="321.45" r="3.46"/><circle cx="46.92" cy="315.64" r="2.52"/><circle cx="473.08" cy="315.64" r="2.52"/><circle cx="28.28" cy="321.59" r="2.69"/><circle cx="491.72" cy="321.59" r="2.69"/><circle cx="50.25" cy="313.83" r="3.39"/><circle cx="469.75" cy="313.83" r="3.39"/><circle cx="46.68" cy="314.23" r="2.61"/><circle cx="473.32" cy="314.23" r="2.61"/><circle cx="113.08" cy="299.16" r="2.43"/><circle cx="406.92" cy="299.16" r="2.43"/><circle cx="110.83" cy="335.21" r="2.81"/><circle cx="409.17" cy="335.21" r="2.81"/><circle cx="106.92" cy="338.2" r="2.4"/><circle cx="413.08" cy="338.2" r="2.4"/><circle cx="103.23" cy="308.38" r="2.65"/><circle cx="416.77" cy="308.38" r="2.65"/><circle cx="103.85" cy="304.11" r="2.57"/><circle cx="416.15" cy="304.11" r="2.57"/><circle cx="111.01" cy="302.05" r="2.56"/><circle cx="408.99" cy="302.05" r="2.56"/><circle cx="115.47" cy="341.1" r="2.86"/><circle cx="404.53" cy="341.1" r="2.86"/><circle cx="112.68" cy="322.88" r="2.34"/><circle cx="407.32" cy="322.88" r="2.34"/></g>
+        <use href="#hoja" class="hoja" style="--d:2.1s" transform="translate(150 398) rotate(-20) scale(1.1)"/>
+        <use href="#hoja" class="hoja" style="--d:2.2s" transform="translate(372 404) rotate(24) scale(1)"/>
+        <use href="#hoja" class="hoja" style="--d:2.3s" transform="translate(40 412) rotate(50) scale(.8)"/>
+        <g transform="translate(92 142) rotate(36) scale(.95)"><use href="#hoja" class="cae" style="--d:2.4s"/></g>
+        <g transform="translate(470 120) rotate(-30) scale(.75)"><use href="#hoja" class="cae" style="--d:2.5s"/></g>
+        <g transform="translate(186 66) rotate(60) scale(.6)"><use href="#hoja" class="cae" style="--d:2.6s"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="faltan" aria-live="off">
+  <div class="wrap" id="faltan"><span>Faltan</span><b id="dias">–</b><span>días</span></div>
+</div>
+
+<main>
+  <section class="carta">
+    <div class="wrap">
+      <p class="rotulo">Para vosotros</p>
+      <div class="carta-cuerpo">
+        <p>Queridos familiares y amigos: después de tantos momentos juntos, llega el más especial, y no sería lo mismo sin vosotros.</p>
+        <p>Nos casamos en otoño, en un caserío entre viñas de txakoli, y queremos celebrarlo con la gente que más queremos. Con comida rica, buen vino y la fiesta hasta que el cuerpo aguante.</p>
+        <p class="firma"><span data-cfg="nombre1">Aritz</span> y <span data-cfg="nombre2">Nerea</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="programa" style="padding-top:0">
+    <div class="wrap">
+      <div class="cabecera">
+        <p class="rotulo">El día</p>
+        <h2>Sábado, <em>16 de octubre</em></h2>
+        <p>Todo en el mismo sitio: ceremonia, comida y fiesta, sin movernos de Aretxondo.</p>
+      </div>
+      <ol class="programa" id="lista-programa"></ol>
+      <p class="nota">Horario provisional. Os avisaremos de cualquier cambio.</p>
+    </div>
+  </section>
+
+  <section class="lugar" id="lugar">
+    <div class="wrap lugar-grid">
+      <div>
+        <p class="rotulo">El lugar</p>
+        <h2>Aretxondo</h2>
+        <p class="desc">Un caserío-restaurante en Galdakao, rodeado de viñedos de txakoli y a un paso de Bilbao.</p>
+        <svg class="ruta" viewBox="0 0 460 96" role="img" aria-label="De Bilbao a Aretxondo: 9 kilómetros">
+          <path d="M14 48H440" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+          <circle cx="14" cy="48" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="440" cy="48" r="9" fill="#e2b265"/>
+          <text class="km" x="227" y="34" text-anchor="middle">9 km</text>
+          <text x="2" y="86">Bilbao</text>
+          <text x="458" y="86" text-anchor="end">Aretxondo</text>
+        </svg>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Aretxondo+Elexalde+20+Galdakao" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+      <ul class="datos">
+        <li><strong>Dirección</strong><span>Restaurante Aretxondo<br>Elexalde, 20 · 48960 Galdakao (Bizkaia)</span></li>
+        <li><strong>En coche</strong><span>Unos 15–20 minutos desde el centro de Bilbao.</span></li>
+        <li><strong>Aparcamiento</strong><span>El restaurante tiene parking privado, así que se puede ir en coche sin problema.</span></li>
+        <li><strong>Autobús</strong><span data-cfg="autobus">Estamos mirando poner autobús desde Bilbao. Indícalo en la confirmación si te interesa.</span></li>
+        <li><strong>Dónde dormir</strong><span data-cfg="alojamiento">Bilbao tiene hoteles para todos los gustos. Os pasaremos recomendaciones.</span></li>
+        <li><strong>El tiempo</strong><span>Octubre en Bizkaia suele ser suave, pero el txirimiri no avisa: trae algo de abrigo. La terraza cubierta nos deja celebrar al aire libre aunque llueva.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="confirmar">
+    <div class="wrap rsvp-grid">
+      <div class="cabecera">
+        <p class="rotulo">Confirmación</p>
+        <h2>¿Nos <em>acompañas?</em></h2>
+        <p>Nos ayuda muchísimo a organizar mesas, menús y transporte. Por favor, responde antes del</p>
+        <p class="plazo" data-cfg="plazo">1 de septiembre de 2027</p>
+      </div>
+
+      <div class="tarjeta">
+        <div class="tarjeta-cab">
+          <span class="monograma"><span data-ini="1">A</span><i>&amp;</i><span data-ini="2">N</span></span>
+          <span class="rotulo">16 · X · 2027</span>
+        </div>
+
+        <p class="pronto" id="pronto" hidden>Muy pronto podréis confirmar aquí. Os avisaremos en cuanto esté abierto.</p>
+
+        <form id="form-rsvp" novalidate>
+          <div class="miel" aria-hidden="true"><label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+          <div class="campo">
+            <label class="l" for="f-nombre">Nombre y apellidos</label>
+            <input type="text" id="f-nombre" name="nombre" autocomplete="name" required>
+          </div>
+
+          <fieldset>
+            <legend>¿Podrás venir?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" id="f-viene-si" name="viene" value="si"><span>Sí, allí estaré</span></label>
+              <label class="opcion"><input type="radio" id="f-viene-no" name="viene" value="no"><span>No podré ir</span></label>
+            </div>
+          </fieldset>
+
+          <div class="bloque-si" id="bloque-si" hidden>
+            <div class="fila">
+              <div class="campo">
+                <label class="l" for="f-acomp">Acompañantes</label>
+                <input type="number" id="f-acomp" name="acompanantes" min="0" max="10" value="0" inputmode="numeric">
+              </div>
+              <div class="campo">
+                <label class="l" for="f-ninos">De ellos, niños</label>
+                <input type="number" id="f-ninos" name="ninos" min="0" max="10" value="0" inputmode="numeric">
+              </div>
+            </div>
+            <div class="campo">
+              <label class="l" for="f-nombres-acomp">Nombre de tus acompañantes</label>
+              <input type="text" id="f-nombres-acomp" name="nombres_acomp">
+            </div>
+            <div class="campo">
+              <label class="l" for="f-alergias">Alergias o menú especial</label>
+              <input type="text" id="f-alergias" name="alergias" placeholder="Vegetariano, sin gluten…">
+            </div>
+            <fieldset>
+              <legend>¿Te interesa el autobús desde Bilbao?</legend>
+              <div class="opciones">
+                <label class="opcion"><input type="radio" id="f-bus-si" name="bus" value="Sí"><span>Sí</span></label>
+                <label class="opcion"><input type="radio" id="f-bus-no" name="bus" value="No"><span>Voy por mi cuenta</span></label>
+              </div>
+            </fieldset>
+            <div class="campo">
+              <label class="l" for="f-cancion">La canción que no puede faltar</label>
+              <input type="text" id="f-cancion" name="cancion">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="l" for="f-mensaje">Unas palabras para nosotros</label>
+            <textarea id="f-mensaje" name="mensaje"></textarea>
+          </div>
+
+          <p class="error" id="error" role="alert"></p>
+          <div><button class="btn btn-lleno" type="submit">Preparar mi respuesta</button></div>
+        </form>
+
+        <div class="resultado" id="resultado" hidden>
+          <h3 id="resultado-titulo">¡Gracias!</h3>
+          <p id="resultado-intro">Este es tu mensaje. Envíanoslo por donde prefieras:</p>
+          <pre id="resultado-texto"></pre>
+          <div class="acciones" id="resultado-acciones">
+            <a class="btn btn-lleno" id="btn-whatsapp" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            <a class="btn" id="btn-email" href="#">Enviar por email</a>
+            <button class="btn" type="button" id="btn-copiar">Copiar mensaje</button>
+          </div>
+          <p class="ayuda" id="contacto-texto"></p>
+          <div id="bloque-editar"><button class="btn" type="button" id="btn-editar">Cambiar algo</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Zain <span>zaituztegu!</span></h2>
+    <p>¡Os esperamos el 16 de octubre en Aretxondo!</p>
+    <p class="rotulo"><span data-cfg="nombre1">Aritz</span> &amp; <span data-cfg="nombre2">Nerea</span> · Galdakao · 2027</p>
+  </div>
+</footer>
+
+<script>
+/* ======================================================
+   DATOS DE LA BODA: cambia aquí lo que necesites
+   ====================================================== */
+const BODA = {
+  nombre1: "Aritz",
+  nombre2: "Nerea",
+  // Hora de inicio (hora peninsular; en octubre de 2027 es UTC+2)
+  inicio: "2027-10-16T12:30:00+02:00",
+  fin:    "2027-10-17T02:00:00+02:00",
+  plazo: "1 de septiembre de 2027",
+  // Dirección de la hoja de cálculo donde se guardan las respuestas (ver apps-script.gs). Si está vacía, se usa el mensaje de WhatsApp/email.
+  rsvpUrl: "",
+  whatsapp: "",            // opcional, solo si no usas rsvpUrl. Con prefijo, sin espacios ni '+': "34600123456"
+  email: "",               // p. ej. "nuestraboda@gmail.com"
+  programa: [
+    { hora: "12:30", icono: "anillos", titulo: "Ceremonia", texto: "En los jardines, delante del caserío. Llegad un poco antes para coger sitio." },
+    { hora: "13:30", icono: "copa",    titulo: "Cóctel",    texto: "Txakoli, pintxos y brindis en la terraza, entre viñas." },
+    { hora: "15:00", icono: "mesa",    titulo: "Banquete",  texto: "Comida en el comedor del caserío." },
+    { hora: "18:30", icono: "musica",  titulo: "Fiesta",    texto: "Baile en el salón del caserío, y lo que surja." }
+  ]
+};
+
+const ICONOS = {
+  anillos: '<path d="M3 14a6 6 0 1 0 12 0a6 6 0 1 0-12 0M9 14a6 6 0 1 0 12 0a6 6 0 1 0-12 0M10 4.5l2-2.5 2 2.5-2 2z"/>',
+  copa:    '<path d="M7 3h10l-.6 5.5a4.4 4.4 0 0 1-8.8 0zM12 13v8M8 21h8M7.4 7h9.2"/>',
+  mesa:    '<path d="M6 3v6a2 2 0 0 0 2 2 2 2 0 0 0 2-2V3M8 3v18M17 21V3c-2 1-3 4-3 7s1 4 3 4"/>',
+  musica:  '<path d="M9 18V5l11-2v13M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M14 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>'
+};
+
+/* ---------- Rellenar textos ---------- */
+document.querySelectorAll("[data-cfg]").forEach(el => {
+  const v = BODA[el.dataset.cfg];
+  if (typeof v === "string" && v) el.textContent = v;
+});
+document.querySelectorAll("[data-ini]").forEach(el => {
+  el.textContent = (BODA["nombre" + el.dataset.ini] || "N").trim().charAt(0).toUpperCase();
+});
+document.title = `${BODA.nombre1} & ${BODA.nombre2} · 16 de octubre de 2027`;
+
+const lista = document.getElementById("lista-programa");
+BODA.programa.forEach(p => {
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="icono" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONOS[p.icono] || ""}</svg></span><time></time><h3></h3><p></p>`;
+  li.querySelector("time").textContent = p.hora;
+  li.querySelector("h3").textContent = p.titulo;
+  li.querySelector("p").textContent = p.texto;
+  lista.appendChild(li);
+});
+
+/* ---------- Guardar la fecha (Google Calendar) ---------- */
+(function () {
+  const fmt = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `Boda de ${BODA.nombre1} y ${BODA.nombre2}`,
+    dates: `${fmt(BODA.inicio)}/${fmt(BODA.fin)}`,
+    location: "Restaurante Aretxondo, Galdakao, Bizkaia",
+    details: "¡Nos casamos! Toda la información en nuestra web."
+  });
+  document.getElementById("btn-calendario").href = "https://calendar.google.com/calendar/render?" + params.toString();
+})();
+
+/* ---------- Días que faltan ---------- */
+(function () {
+  const caja = document.getElementById("faltan");
+  const inicio = new Date(BODA.inicio), fin = new Date(BODA.fin);
+  const mismoDia = (a, b) => a.toDateString() === b.toDateString();
+  function pintar() {
+    const ahora = new Date();
+    if (ahora >= fin) { caja.innerHTML = "<span>¡Gracias por celebrarlo con nosotros!</span>"; return; }
+    if (ahora >= inicio || mismoDia(ahora, inicio)) { caja.innerHTML = "<span>¡Hoy es el gran día!</span>"; return; }
+    const dias = Math.ceil((inicio - ahora) / 86400000);
+    caja.innerHTML = `<span>${dias === 1 ? "Falta" : "Faltan"}</span><b>${dias}</b><span>${dias === 1 ? "día" : "días"}</span>`;
+  }
+  pintar();
+  setInterval(pintar, 60000);
+})();
+
+/* ---------- Confirmación de asistencia ---------- */
+(function () {
+  const form = document.getElementById("form-rsvp");
+  const bloqueSi = document.getElementById("bloque-si");
+  const error = document.getElementById("error");
+  const res = document.getElementById("resultado");
+  const boton = form.querySelector('button[type="submit"]');
+  const textoBoton = BODA.rsvpUrl ? "Enviar mi respuesta" : "Preparar mi respuesta";
+  const t = v => (v || "").trim();
+  let mensaje = "";
+  boton.textContent = textoBoton;
+  if (!BODA.rsvpUrl && !BODA.whatsapp && !BODA.email) { form.hidden = true; document.getElementById("pronto").hidden = false; }
+
+  form.addEventListener("change", e => {
+    if (e.target.name === "viene") bloqueSi.hidden = e.target.value !== "si";
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form).entries());
+    if (!t(d.nombre)) { error.textContent = "Escribe tu nombre para que sepamos quién eres."; document.getElementById("f-nombre").focus(); return; }
+    if (!d.viene) { error.textContent = "Dinos si podrás venir o no."; document.getElementById("f-viene-si").focus(); return; }
+    error.textContent = "";
+
+    const viene = d.viene === "si";
+    const acomp = viene ? Math.max(0, parseInt(d.acompanantes || "0", 10) || 0) : 0;
+    const ninos = viene ? Math.min(acomp, Math.max(0, parseInt(d.ninos || "0", 10) || 0)) : 0;
+    const titulo = viene ? "¡Qué ilusión!" : "¡Te echaremos de menos!";
+
+    if (BODA.rsvpUrl) {
+      if (d.web) return; // campo trampa: lo rellenan los robots
+      boton.disabled = true; boton.textContent = "Enviando…";
+      const registro = {
+        nombre: t(d.nombre), asistencia: viene ? "Sí" : "No", acompanantes: acomp, ninos,
+        con: viene ? t(d.nombres_acomp) : "", alergias: viene ? t(d.alergias) : "",
+        autobus: viene ? (d.bus || "") : "", cancion: viene ? t(d.cancion) : "", mensaje: t(d.mensaje)
+      };
+      fetch(BODA.rsvpUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(registro) })
+        .then(() => mostrar(titulo, true))
+        .catch(() => {
+          boton.disabled = false; boton.textContent = textoBoton;
+          error.textContent = "No hemos podido enviar tu respuesta. Comprueba tu conexión e inténtalo otra vez.";
+        });
+      return;
+    }
+
+    const lineas = [`Confirmación boda ${BODA.nombre1} & ${BODA.nombre2}`, "", `Nombre: ${t(d.nombre)}`];
+    if (viene) {
+      lineas.push("Asistencia: ¡Sí, allí estaré!");
+      lineas.push(`Acompañantes: ${acomp}` + (acomp && ninos ? ` (${ninos} ${ninos === 1 ? "niño" : "niños"})` : ""));
+      if (t(d.nombres_acomp)) lineas.push(`Con: ${t(d.nombres_acomp)}`);
+      if (t(d.alergias)) lineas.push(`Alergias / menú: ${t(d.alergias)}`);
+      if (d.bus) lineas.push(`Autobús: ${d.bus}`);
+      if (t(d.cancion)) lineas.push(`Canción: ${t(d.cancion)}`);
+    } else {
+      lineas.push("Asistencia: No podré ir");
+    }
+    if (t(d.mensaje)) lineas.push("", t(d.mensaje));
+    mensaje = lineas.join("\n");
+    mostrar(titulo, false);
+  });
+
+  function mostrar(titulo, enviado) {
+    document.getElementById("resultado-titulo").textContent = titulo;
+    const pre = document.getElementById("resultado-texto"), acciones = document.getElementById("resultado-acciones");
+    const contacto = document.getElementById("contacto-texto");
+    if (enviado) {
+      document.getElementById("resultado-intro").textContent = "Hemos recibido tu respuesta. ¡Gracias por contestar!";
+      pre.hidden = acciones.hidden = contacto.hidden = true;
+      document.getElementById("bloque-editar").hidden = true;
+    } else {
+      document.getElementById("resultado-intro").textContent = "Este es tu mensaje. Envíanoslo por donde prefieras:";
+      pre.hidden = acciones.hidden = contacto.hidden = false;
+      document.getElementById("bloque-editar").hidden = false;
+      pre.textContent = mensaje;
+      const wa = document.getElementById("btn-whatsapp"), em = document.getElementById("btn-email");
+      wa.hidden = !BODA.whatsapp; em.hidden = !BODA.email;
+      if (BODA.whatsapp) wa.href = `https://wa.me/${BODA.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+      if (BODA.email) em.href = `mailto:${BODA.email}?subject=${encodeURIComponent("Confirmación boda")}&body=${encodeURIComponent(mensaje)}`;
+      const contactos = [];
+      if (BODA.whatsapp) contactos.push(`WhatsApp: +${BODA.whatsapp}`);
+      if (BODA.email) contactos.push(`Email: ${BODA.email}`);
+      contacto.textContent = contactos.length
+        ? "Si un botón no funciona, copia el mensaje y mándalo a " + contactos.join(" · ")
+        : "Copia el mensaje y envíanoslo por WhatsApp.";
+    }
+    form.hidden = true; res.hidden = false;
+    document.getElementById("confirmar").scrollIntoView({ block: "start" });
+  }
+
+  document.getElementById("btn-editar").addEventListener("click", () => { res.hidden = true; form.hidden = false; });
+
+  const b = document.getElementById("btn-copiar"), original = b.textContent;
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(mensaje); b.textContent = "Copiado"; }
+    catch { b.textContent = "No se pudo copiar"; }
+    setTimeout(() => b.textContent = original, 2000);
+  });
+})();
+</script>
+</body>
+</html>
