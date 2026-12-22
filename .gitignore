@@ -2,3 +2,4 @@ fuente/
 apps-script.gs
 *.png
 !/apple-touch-icon.png
+invitaciones/
